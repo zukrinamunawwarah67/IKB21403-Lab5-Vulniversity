@@ -48,10 +48,6 @@ The following addresses and service details were recorded during the later pract
 
 **IP address note:** The addresses above are specific to the later session. Earlier screenshots may show different addresses because the target was redeployed and assigned new private IP addresses.
 
-### Figure 1 – Target deployment
-
-**[INSERT FIGURE 1 HERE]**
-
 <!-- ![Figure 1 – TryHackMe lab environment](images/figure-01.png) -->
 
 ## 4. Methodology and Tools Used
@@ -76,9 +72,9 @@ The addresses visible in the later session were `10.48.122.200` for the AttackBo
 
 **Finding and interpretation:** The target was available from the AttackBox, allowing the network and web enumeration stages to proceed. The IP addresses are session-specific and may change after redeployment.
 
-**[INSERT FIGURE 1 HERE – Target and AttackBox deployment.]**
+![Figure 1](images/IMG_4391.png) 
 
-<!-- ![Figure 1](images/figure-01.png) -->
+**Figure 1. TryHackMe lab environment showing the attacker and target machines deployed.**
 
 ### Step 2 – Scan services with Nmap
 
@@ -103,9 +99,9 @@ nmap -sV 10.48.174.247
 
 **Finding and interpretation:** Nmap identified six open TCP ports exposing FTP, SSH, Samba, Squid proxy, and Apache HTTP services. These services represent the target's observable network attack surface. The web service on port `3333` was selected for further investigation because it hosted the Vulniversity application. Service-version information can help an assessor identify components that may require configuration review or patch verification; however, a version string alone does not prove that a service is vulnerable.
 
-**[INSERT FIGURE 2 HERE – Nmap service scan and relevant terminal output.]**
+![Figure 2](images/IMG_4359.png) 
 
-<!-- ![Figure 2](images/figure-02.png) -->
+**Figure 2. Nmap service scan and Gobuster output captured during the later lab session.**
 
 ### Step 3 – Enumerate web directories with Gobuster
 
@@ -121,13 +117,13 @@ The scan discovered several paths, including `/css`, `/fonts`, `/images`, `/inte
 
 **Finding and interpretation:** The `/internal/` directory was particularly relevant because it contained the file-upload page used in the next stage. Directory enumeration can reveal web resources that are not linked from the application's main page. Discovered paths should be reviewed carefully because their presence does not automatically mean that they are vulnerable.
 
-**[INSERT FIGURE 3 HERE – Earlier Gobuster evidence showing directory enumeration.]**
+![Figure 3](images/IMG_4311.png) 
 
-<!-- ![Figure 3](images/figure-03.png) -->
+**Figure 3. Earlier Gobuster evidence showing directory enumeration in the Tryhackme room.**
 
-**[INSERT FIGURE 4 HERE – Later terminal output showing the completed Gobuster scan and preparation of the PHP file.]**
+![Figure 4](images/IMG_4360.png) 
 
-<!-- ![Figure 4](images/figure-04.png) -->
+**Figure 4. Later terminal output showing the completed Gobuster scan and preparation of the PHP file.**
 
 ### Step 4 – Inspect the upload page
 
@@ -135,13 +131,13 @@ I opened the `/internal/` page in the browser and found a simple file-upload for
 
 **Finding and interpretation:** The page accepted the submitted file and returned a success message. This observation made it necessary to investigate how the application handled uploaded files and which file extensions were accepted. A success message confirms that the application processed the submission, but does not by itself establish where the file was stored or whether it could be executed.
 
-**[INSERT FIGURE 5 HERE – The `/internal/` upload form before submission.]**
+![Figure 5](images/IMG_4356.png) 
 
-<!-- ![Figure 5](images/figure-05.png) -->
+**Figure 5. The /internal/ upload form during the earlier investigation.**
 
-**[INSERT FIGURE 6 HERE – The upload page after submission, displaying “Success”.]**
+![Figure 6](images/IMG_4357.png) 
 
-<!-- ![Figure 6](images/figure-06.png) -->
+**Figure 6. The upload page after the file had been selected and submitted; the page displayed “Success”.**
 
 ### Step 5 – Inspect HTTP traffic using Burp Suite
 
@@ -149,9 +145,9 @@ I opened Burp Suite Community Edition and reviewed the proxy configuration and H
 
 **Finding and interpretation:** The proxy configuration demonstrated how browser requests can be routed through Burp Suite for inspection. Intercepting and reviewing HTTP requests is useful for understanding how an application handles submitted data, request parameters, and file-upload operations. The evidence for this step should show the relevant Burp Suite proxy configuration or captured request, rather than only the Burp Suite application window.
 
-**[INSERT FIGURE 7 HERE – Burp Suite proxy configuration or captured upload request.]**
+![Figure 7](images/IMG_4393.png) 
 
-<!-- ![Figure 7](images/figure-07.png) -->
+**Figure 7. Burp Suite evidence from the request-inspection stage.**
 
 ### Step 6 – Identify the accepted file extension
 
@@ -159,9 +155,9 @@ The TryHackMe task confirmed that the accepted extension for the next stage was 
 
 **Finding and interpretation:** The `.phtml` extension is associated with PHP-related content. If a web server executes uploaded PHP-related files in an upload directory, insufficient file validation and unsafe storage configuration may create a risk of server-side code execution. Secure applications should validate file content and permitted extensions, store uploads outside executable web directories where possible, and prevent uploaded content from being interpreted as server-side code.
 
-**[INSERT FIGURE 8 HERE – TryHackMe confirmation showing `.phtml` as the accepted file extension.]**
+![Figure 8](images/IMG_4394.png) 
 
-<!-- ![Figure 8](images/figure-08.png) -->
+**Figure 8. TryHackMe confirmation showing .phtml as the accepted file extension for the file upload exercise.**
 
 ### Step 7 – Prepare the reverse-shell file and start Netcat
 
@@ -177,9 +173,9 @@ nc -lvnp 1234
 
 **Finding and interpretation:** The listener waited for a connection on the specified port. This step prepared the receiving side of the controlled reverse-shell exercise. A listener being active does not itself prove that a shell connection has been established; that must be verified by the incoming connection output in the next step.
 
-**[INSERT FIGURE 9 HERE – PHP reverse-shell source showing the callback address and port settings.]**
+![Figure 9](images/IMG_4355.png) 
 
-<!-- ![Figure 9](images/figure-09.png) -->
+**Figure 9. PHP reverse-shell source opened in the editor, with the callback address and port settings visible.**
 
 ### Step 8 – Confirm the incoming shell and inspect the target
 
@@ -199,17 +195,17 @@ www-data
 
 **Finding and interpretation:** The incoming connection confirmed that the reverse-shell exercise worked. The `whoami` output identified the shell account as `www-data`, which is commonly used by web server processes. This is a limited service account and is **not** the root account. Therefore, this evidence demonstrates a shell connection but does not demonstrate successful privilege escalation to root.
 
-**[INSERT FIGURE 10 HERE – Netcat connection from the target and `whoami` output showing `www-data`.]**
+![Figure 10](images/IMG_4361.png) 
 
-<!-- ![Figure 10](images/figure-10.png) -->
+**Figure 10. Netcat received a connection from the target; the whoami command returned www-data.**
 
 I then used basic navigation and listing commands to inspect the target's directories. The terminal output showed the system's root directory and the `/home` directory, which contained user directories named `bill` and `ubuntu`.
 
 **Finding and interpretation:** Listing the home directory helped identify the user directory to inspect in the following step. Directory visibility does not imply that the shell has administrative privileges.
 
-**[INSERT FIGURE 11 HERE – Listing of `/home` showing the `bill` and `ubuntu` directories.]**
+![Figure 11](images/IMG_4363.png) 
 
-<!-- ![Figure 11](images/figure-11.png) -->
+**Figure 11. Listing of /home showing the bill and ubuntu user directories.**
 
 ### Step 9 – Locate and read the user flag
 
@@ -229,9 +225,9 @@ cat /home/bill/user.txt
 
 **Finding and interpretation:** The command successfully displayed the contents of the user flag file. This confirms that the shell had sufficient permissions to read this particular file. It does not establish root access.
 
-**[INSERT FIGURE 12 HERE – Terminal output showing `/home/bill/user.txt` and the retrieved user flag.]**
+![Figure 12](images/IMG_4364.png) 
 
-<!-- ![Figure 12](images/figure-12.png) -->
+**Figure 12. Terminal output showing /home/bill/user.txt and the flag value displayed by the cat command.**
 
 ## 6. Results and Key Findings
 
@@ -267,9 +263,9 @@ However, the terminal evidence documented in this report shows the reverse shell
 
 A further limitation is that some screenshots were captured during different deployments. Since TryHackMe can assign new private IP addresses after redeployment, the addresses may differ between figures. The report identifies the addresses from the later session and explains this difference.
 
-**[INSERT FIGURE 13 HERE – TryHackMe Vulniversity room completion screen showing 100% progress, five completed tasks and 104 points.]**
+![Figure 13](images/IMG_4295.png) 
 
-<!-- ![Figure 13](images/figure-13.png) -->
+**Figure 13. TryHackMe Vulniversity room completion screen showing 100% progress, five completed tasks and 104 points earned.** 
 
 ## 8. Conclusion
 
