@@ -74,7 +74,7 @@ The addresses visible in the later session were `10.48.122.200` for the AttackBo
 
 ![Figure 1](images/IMG_4391.png) 
 
-**Figure 1. TryHackMe lab environment showing the attacker and target machines deployed.**
+*Figure 1. TryHackMe lab environment showing the attacker and target machines deployed.*
 
 ### Step 2 – Scan services with Nmap
 
@@ -101,7 +101,7 @@ nmap -sV 10.48.174.247
 
 ![Figure 2](images/IMG_4359.png) 
 
-**Figure 2. Nmap service scan and Gobuster output captured during the later lab session.**
+*Figure 2. Nmap service scan and Gobuster output captured during the later lab session.*
 
 ### Step 3 – Enumerate web directories with Gobuster
 
@@ -119,11 +119,11 @@ The scan discovered several paths, including `/css`, `/fonts`, `/images`, `/inte
 
 ![Figure 3](images/IMG_4311.png) 
 
-**Figure 3. Earlier Gobuster evidence showing directory enumeration in the Tryhackme room.**
+*Figure 3. Earlier Gobuster evidence showing directory enumeration in the Tryhackme room.*
 
 ![Figure 4](images/IMG_4360.png) 
 
-**Figure 4. Later terminal output showing the completed Gobuster scan and preparation of the PHP file.**
+*Figure 4. Later terminal output showing the completed Gobuster scan and preparation of the PHP file.*
 
 ### Step 4 – Inspect the upload page
 
@@ -133,11 +133,11 @@ I opened the `/internal/` page in the browser and found a simple file-upload for
 
 ![Figure 5](images/IMG_4356.png) 
 
-**Figure 5. The /internal/ upload form during the earlier investigation.**
+*Figure 5. The /internal/ upload form during the earlier investigation.*
 
 ![Figure 6](images/IMG_4357.png) 
 
-**Figure 6. The upload page after the file had been selected and submitted; the page displayed “Success”.**
+*Figure 6. The upload page after the file had been selected and submitted; the page displayed “Success”.*
 
 ### Step 5 – Inspect HTTP traffic using Burp Suite
 
@@ -147,7 +147,7 @@ I opened Burp Suite Community Edition and reviewed the proxy configuration and H
 
 ![Figure 7](images/IMG_4393.png) 
 
-**Figure 7. Burp Suite evidence from the request-inspection stage.**
+*Figure 7. Burp Suite evidence from the request-inspection stage.*
 
 ### Step 6 – Identify the accepted file extension
 
@@ -157,7 +157,7 @@ The TryHackMe task confirmed that the accepted extension for the next stage was 
 
 ![Figure 8](images/IMG_4394.png) 
 
-**Figure 8. TryHackMe confirmation showing .phtml as the accepted file extension for the file upload exercise.**
+*Figure 8. TryHackMe confirmation showing .phtml as the accepted file extension for the file upload exercise.*
 
 ### Step 7 – Prepare the reverse-shell file and start Netcat
 
@@ -175,7 +175,7 @@ nc -lvnp 1234
 
 ![Figure 9](images/IMG_4355.png) 
 
-**Figure 9. PHP reverse-shell source opened in the editor, with the callback address and port settings visible.**
+*Figure 9. PHP reverse-shell source opened in the editor, with the callback address and port settings visible.*
 
 ### Step 8 – Confirm the incoming shell and inspect the target
 
@@ -197,7 +197,7 @@ www-data
 
 ![Figure 10](images/IMG_4361.png) 
 
-**Figure 10. Netcat received a connection from the target; the whoami command returned www-data.**
+*Figure 10. Netcat received a connection from the target; the whoami command returned www-data.*
 
 I then used basic navigation and listing commands to inspect the target's directories. The terminal output showed the system's root directory and the `/home` directory, which contained user directories named `bill` and `ubuntu`.
 
@@ -205,7 +205,7 @@ I then used basic navigation and listing commands to inspect the target's direct
 
 ![Figure 11](images/IMG_4363.png) 
 
-**Figure 11. Listing of /home showing the bill and ubuntu user directories.**
+*Figure 11. Listing of /home showing the bill and ubuntu user directories.*
 
 ### Step 9 – Locate and read the user flag
 
@@ -227,7 +227,7 @@ cat /home/bill/user.txt
 
 ![Figure 12](images/IMG_4364.png) 
 
-**Figure 12. Terminal output showing /home/bill/user.txt and the flag value displayed by the cat command.**
+*Figure 12. Terminal output showing /home/bill/user.txt and the flag value displayed by the cat command.*
 
 ## 6. Results and Key Findings
 
@@ -265,7 +265,7 @@ A further limitation is that some screenshots were captured during different dep
 
 ![Figure 13](images/IMG_4295.png) 
 
-**Figure 13. TryHackMe Vulniversity room completion screen showing 100% progress, five completed tasks and 104 points earned.** 
+*Figure 13. TryHackMe Vulniversity room completion screen showing 100% progress, five completed tasks and 104 points earned.*
 
 ## 8. Conclusion
 
