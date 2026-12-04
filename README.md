@@ -279,13 +279,7 @@ I also examined the file-upload feature and completed the documented reverse-she
 
 The practical reinforced the importance of reconnaissance, evidence-based reporting, secure file-upload handling, least-privilege configuration, and verifying the actual access level obtained during a security assessment. The current evidence demonstrates a `www-data` shell; root access should only be reported if it is separately achieved and supported by evidence.
 
-## 9. References
-
-- TryHackMe. (n.d.). [Vulniversity room](https://tryhackme.com/room/vulniversity).
-- Zul Azri, S. Z. M. (n.d.). [IKB21403-Lab5-Vulniversity GitHub repository](https://github.com/zukrinamunawwarah67/IKB21403-Lab5-Vulniversity).
-
 ---
-
 
 ## References
 
